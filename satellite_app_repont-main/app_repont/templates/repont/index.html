@@ -1,0 +1,163 @@
+{% extends 'base_generic.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-center mb-4">{{ title }}</h1>
+    <p class="text-center fs-5">{{ current_tanev }} tanév</p>
+    
+    {% if user.is_authenticated %}
+        <p class="text-center welcome-text">Üdvözöljük a RePont rendszerben, {{ user.username }}!</p>
+    {% else %}
+        <p class="text-center"><a href="{% url 'login' %}" class="btn btn-link">Jelentkezéshez kérjük, jelentkezzen be</a></p>
+    {% endif %}
+    
+    {% if current_week %}
+        <div class="current-week">
+            <h2 class="section-title">Aktuális hét</h2>
+            <p class="date-display"><i class="far fa-calendar-alt"></i> {{ current_week.hetfoDatum|date:"Y. F j." }}</p>
+            <p class="participants">
+                <strong>Résztvevők:</strong>
+                {% for diak in current_week.diakok.all %}
+                    <span class="participant-name">{{ diak.username }}</span>{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    <span class="text-muted">Még nincs jelentkező</span>
+                {% endfor %}
+            </p>
+            {% if current_week.bevetel > 0 %}
+                <p class="revenue"><strong>Bevétel:</strong> <span class="amount">{{ current_week.bevetel }} Ft</span></p>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    {% if upcoming_weeks %}
+        <h2 class="section-title mt-5">Közelgő időszakok</h2>
+        <div class="weeks-list">
+            {% for het in upcoming_weeks %}
+                <div class="week-item">
+                    <h3 class="date-header">{{ het.hetfoDatum|date:"Y. F j." }}</h3>
+                    <p class="status-info">Jelentkezettek száma: <span class="badge {% if het.diakok.count == 2 %}bg-danger{% else %}bg-success{% endif %}">{{ het.diakok.count }}/2</span></p>
+                    
+                    {% if het.diakok.all %}
+                        <div class="participants-list">
+                        {% for diak in het.diakok.all %}
+                            <span class="participant-badge">{{ diak.username }}</span>
+                        {% endfor %}
+                        </div>
+                    {% endif %}
+                    
+                    {% if user.is_authenticated %}
+                        <div class="action-buttons">
+                            {% if user in het.diakok.all %}
+                                <a href="{% url 'leiratkozas' het.id %}" class="btn btn-warning"><i class="fas fa-times"></i> Leiratkozás</a>
+                            {% elif het.lehet_jelentkezni %}
+                                <a href="{% url 'jelentkezes' het.id %}" class="btn btn-primary"><i class="fas fa-check"></i> Jelentkezés</a>
+                            {% else %}
+                                <span class="status-badge full">Betelt</span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted mt-4">Jelenleg nincsenek elérhető időszakok.</p>
+    {% endif %}
+</div>
+
+<style>
+.section-title {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.welcome-text {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+}
+
+.week-item {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.week-item:hover {
+    transform: translateY(-2px);
+}
+
+.date-header {
+    color: #2c3e50;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.participants-list {
+    margin: 1rem 0;
+}
+
+.participant-badge {
+    background-color: #e9ecef;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    background-color: #6c757d;
+    color: white;
+}
+
+.status-badge.full {
+    background-color: #dc3545;
+}
+
+.btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.current-week {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+    border-left: 4px solid #007bff;
+}
+
+.date-display {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+
+.amount {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.action-buttons {
+    margin-top: 1rem;
+    text-align: right;
+}
+
+.badge {
+    font-size: 0.9rem;
+    padding: 0.5em 0.8em;
+}
+</style>
+{% endblock %}
