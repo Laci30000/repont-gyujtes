@@ -23,7 +23,7 @@ def tanev_fix():
         szeptember1 = datetime.date(kezdoEv, 9, 1)
         junius15 = datetime.date(kezdoEv + 1, 6, 15)
         # Az első hétfő
-        elsoHetfo = szeptember1 + datetime.timedelta(days=(7 - szeptember1.weekday()) % 7)
+        elsoHetfo = szeptember1 + datetime.timedelta(days=(4 - szeptember1.weekday()) % 7)
         hetfoDatum = elsoHetfo
         while hetfoDatum <= junius15:
             Het.objects.create(hetfoDatum=hetfoDatum, tanev=tanev)
