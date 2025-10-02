@@ -1,50 +1,91 @@
-*{
-    margin: 0;
-    padding: 0;
-}
-
-
-h1{
-    padding: 20px;
-}
-
-body{
-    background-color: black;
-    color:azure;
-    font-family: "Source Code Pro", monospace;
-    font-optical-sizing: auto;
+.section-title {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
     font-weight: 600;
-    font-style: normal;
+    text-align: center;
 }
 
-header{
-    display: grid;
-    justify-content: center;
+.welcome-text {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
 }
 
-main{
-    display: grid;
-    justify-content: center;
+.week-item {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
 }
 
-footer {
-    position: absolute;
-    bottom:20px;
-    width:100%;
-}
-address{
-    display: grid;
-    justify-content: center;
+    .week-item:hover {
+        transform: translateY(-2px);
+    }
+
+.date-header {
+    color: #2c3e50;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
 }
 
-a{
-    color:rgb(155, 229, 102);
-    text-decoration: none;
-    font-style: normal;
+.participants-list {
+    margin: 1rem 0;
 }
 
-a:hover{
-    color:cadetblue;
-    transition:.3s;
+.participant-badge {
+    background-color: #e9ecef;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
 }
 
+.status-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    background-color: #6c757d;
+    color: white;
+}
+
+    .status-badge.full {
+        background-color: #dc3545;
+    }
+
+.btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.current-week {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+    border-left: 4px solid #007bff;
+}
+
+.date-display {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+
+.amount {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.action-buttons {
+    margin-top: 1rem;
+    text-align: right;
+}
+
+.badge {
+    font-size: 0.9rem;
+    padding: 0.5em 0.8em;
+}
