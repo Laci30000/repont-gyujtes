@@ -16,12 +16,7 @@ from urllib.parse import quote
 
 
 def szlgbp_hu_only(view_func):
-    """Decorator that allows access only to users with an email ending in '@szlgbp.hu'.
-
-    - If the user is not authenticated, redirect to the login page (using LOGIN_URL).
-    - If the authenticated user's email ends with '@szlgbp.hu' (case-insensitive), allow.
-    - Otherwise return HttpResponseForbidden.
-    """
+  
     @wraps(view_func)
     def _wrapped_view(request, *args, **kwargs):
         user = getattr(request, 'user', None)
@@ -238,3 +233,4 @@ def error_response(request: HttpRequest, message: str = "Page not found", status
         'status': status
 
     }, status=status)
+
